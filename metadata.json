@@ -1,0 +1,6 @@
+{
+  "name": "StudyFlow",
+  "description": "A responsive dark-theme study planner for organizing academic tasks, deadlines, priorities, and study progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
