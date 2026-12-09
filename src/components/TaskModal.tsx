@@ -119,7 +119,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-backdrop-fade"
       role="dialog"
       aria-modal="true"
       aria-labelledby="task-modal-title"
@@ -127,7 +127,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg bg-[#111827] border border-slate-800 rounded-xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-lg bg-[#111827] border border-slate-800 rounded-xl shadow-2xl overflow-hidden animate-modal-enter">
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-4">
           <h2 id="task-modal-title" className="font-display text-lg font-semibold text-slate-100">
@@ -137,7 +137,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg btn-icon-smooth cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -223,7 +223,7 @@ export const TaskModal: React.FC<TaskModalProps> = ({
                       role="radio"
                       aria-checked={isSelected}
                       onClick={() => setPriority(option.value)}
-                      className={`h-11 px-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`h-11 px-2 text-xs font-medium rounded-lg border btn-smooth cursor-pointer whitespace-nowrap ${
                         isSelected
                           ? option.activeStyle
                           : 'bg-[#0B0F17] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
@@ -241,13 +241,13 @@ export const TaskModal: React.FC<TaskModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-slate-100 bg-slate-800/70 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-slate-100 bg-slate-800/70 hover:bg-slate-800 rounded-lg btn-smooth whitespace-nowrap shrink-0 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg btn-smooth btn-primary-glow whitespace-nowrap shrink-0 cursor-pointer"
             >
               {editingTask ? 'Save Changes' : 'Create Task'}
             </button>

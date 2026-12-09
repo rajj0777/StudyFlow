@@ -52,7 +52,10 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
   ];
 
   return (
-    <section aria-label="Search and filter tasks" className="space-y-3">
+    <section
+      aria-label="Search and filter tasks"
+      className="rounded-xl border border-slate-800/80 bg-[#111827]/70 p-4 space-y-3.5"
+    >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
@@ -66,14 +69,14 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search by subject or description..."
             aria-label="Search study tasks"
-            className="w-full h-10 pl-10 pr-9 bg-[#111827] border border-slate-800 rounded-lg text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/40 transition-colors"
+            className="w-full h-10 pl-10 pr-9 bg-[#0B0F17]/90 border border-slate-800 rounded-lg text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/40 transition-colors"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-200 rounded transition-colors cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-200 rounded btn-icon-smooth cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -86,7 +89,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             value={priorityFilter}
             onChange={(e) => onPriorityFilterChange(e.target.value as PriorityFilter)}
             aria-label="Filter by priority"
-            className="h-10 px-3 bg-[#111827] border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+            className="h-10 px-3 bg-[#0B0F17]/90 border border-slate-800 hover:border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
           >
             <option value="all">All Priorities</option>
             <option value="high">High Priority</option>
@@ -98,7 +101,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             value={subjectFilter}
             onChange={(e) => onSubjectFilterChange(e.target.value)}
             aria-label="Filter by subject"
-            className="h-10 px-3 bg-[#111827] border border-slate-800 rounded-lg text-sm text-slate-200 max-w-[200px] focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+            className="h-10 px-3 bg-[#0B0F17]/90 border border-slate-800 hover:border-slate-700 rounded-lg text-sm text-slate-200 max-w-[200px] focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
           >
             <option value="all">All Subjects</option>
             {subjects.map((subject) => (
@@ -112,7 +115,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
             value={sortBy}
             onChange={(e) => onSortByChange(e.target.value as SortOption)}
             aria-label="Sort tasks"
-            className="h-10 px-3 bg-[#111827] border border-slate-800 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
+            className="h-10 px-3 bg-[#0B0F17]/90 border border-slate-800 hover:border-slate-700 rounded-lg text-sm text-slate-200 focus:outline-none focus:border-blue-500 transition-colors cursor-pointer"
           >
             <option value="deadline-asc">Sort: Earliest Deadline</option>
             <option value="priority-desc">Sort: Highest Priority</option>
@@ -126,7 +129,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
         <div
           role="tablist"
           aria-label="Task status filter"
-          className="inline-flex items-center gap-1 p-1 bg-[#111827] border border-slate-800/80 rounded-lg overflow-x-auto max-w-full"
+          className="inline-flex items-center gap-1 p-1 bg-[#0B0F17]/90 border border-slate-800/80 rounded-lg overflow-x-auto max-w-full"
         >
           {statusTabs.map((tab) => {
             const isActive = statusFilter === tab.id;
@@ -137,16 +140,16 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onStatusFilterChange(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md btn-smooth whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-slate-800 text-slate-50 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-blue-600/20 text-blue-200 border border-blue-500/30 shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`font-mono text-[11px] tabular-nums ${
-                    isActive ? 'text-slate-300' : 'text-slate-500'
+                    isActive ? 'text-blue-300' : 'text-slate-500'
                   }`}
                 >
                   {tab.count}
@@ -160,7 +163,7 @@ export const FilterToolbar: React.FC<FilterToolbarProps> = ({
           <button
             type="button"
             onClick={onResetFilters}
-            className="text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 btn-smooth whitespace-nowrap shrink-0 cursor-pointer"
           >
             Reset all filters
           </button>

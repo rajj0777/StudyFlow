@@ -28,6 +28,92 @@
   font-variant-numeric: tabular-nums;
 }
 
+@layer components {
+  .btn-smooth {
+    transition:
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 220ms ease,
+      opacity 180ms ease;
+    will-change: transform;
+  }
+
+  .btn-smooth:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-smooth:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .btn-primary-glow:hover:not(:disabled) {
+    box-shadow: 0 8px 22px -6px rgba(59, 130, 246, 0.55);
+  }
+
+  .btn-danger-glow:hover:not(:disabled) {
+    box-shadow: 0 8px 22px -6px rgba(244, 63, 94, 0.45);
+  }
+
+  .btn-icon-smooth {
+    transition:
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .btn-icon-smooth:hover:not(:disabled) {
+    transform: scale(1.06);
+  }
+
+  .btn-icon-smooth:active:not(:disabled) {
+    transform: scale(0.92);
+  }
+
+  .card-hover {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgba(2, 6, 23, 0.75);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 180ms ease-out both;
+}
+
 /* Native date input dark theme icon compensation */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.8);
