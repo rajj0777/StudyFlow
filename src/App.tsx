@@ -1,12 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  AlertCircle,
   BookOpen,
+  Calendar,
   CheckCircle2,
   Clock,
-  AlertCircle,
+  GraduationCap,
+  HardDrive,
   Menu,
   Plus,
   RotateCcw,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { DashboardSummary } from './components/DashboardSummary';
@@ -229,6 +233,16 @@ export default function App() {
       ? subjectFilter
       : navItems.find((item) => item.id === statusFilter)?.label ?? 'All Tasks';
 
+  const todayFormatted = useMemo(
+    () =>
+      new Date().toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      }),
+    []
+  );
+
   const sidebarContent = (
     <div className="flex flex-col h-full">
       {/* Brand Header in Sidebar */}
@@ -240,15 +254,18 @@ export default function App() {
             handleResetFilters();
             setIsMobileSidebarOpen(false);
           }}
-          className="font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0 group"
         >
-          StudyFlow
+          <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-sm shadow-blue-950/50 transition-transform duration-200 group-hover:scale-105">
+            <GraduationCap className="w-4 h-4 text-white" aria-hidden="true" />
+          </span>
+          <span>StudyFlow</span>
         </a>
         <button
           type="button"
           onClick={() => setIsMobileSidebarOpen(false)}
           aria-label="Close navigation menu"
-          className="lg:hidden p-1.5 text-slate-400 hover:text-slate-100 rounded-lg transition-colors cursor-pointer"
+          className="lg:hidden p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 rounded-lg btn-icon-smooth cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -257,7 +274,9 @@ export default function App() {
       {/* Navigation Links */}
       <div className="flex-1 overflow-y-auto px-3 py-5 space-y-7">
         <nav aria-label="Task views" className="space-y-1">
-          <p className="px-3 pb-1.5 text-xs font-medium text-slate-500">Views</p>
+          <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Views
+          </p>
           {navItems.map((item) => {
             const Icon = item.icon;
             const isSelected = statusFilter === item.id && subjectFilter === 'all';
@@ -270,17 +289,24 @@ export default function App() {
                   setSubjectFilter('all');
                   setIsMobileSidebarOpen(false);
                 }}
-                className={`w-full px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                className={`w-full px-3 py-2 rounded-lg text-sm font-medium flex items-center justify-between gap-2 btn-smooth cursor-pointer ${
                   isSelected
-                    ? 'bg-slate-800/90 text-slate-50'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                    ? 'bg-blue-600/15 text-blue-100 border border-blue-500/25 shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent'
                 }`}
               >
                 <span className="flex items-center gap-2.5 min-w-0">
-                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${isSelected ? 'text-blue-400' : ''}`}
+                    aria-hidden="true"
+                  />
                   <span className="truncate">{item.label}</span>
                 </span>
-                <span className="font-mono text-xs text-slate-400 tabular-nums shrink-0">
+                <span
+                  className={`font-mono text-xs tabular-nums shrink-0 ${
+                    isSelected ? 'text-blue-300' : 'text-slate-400'
+                  }`}
+                >
                   {item.count}
                 </span>
               </button>
@@ -290,7 +316,9 @@ export default function App() {
 
         {/* Subject Directory */}
         <div className="space-y-1">
-          <p className="px-3 pb-1.5 text-xs font-medium text-slate-500">Subjects</p>
+          <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Subjects
+          </p>
           {subjectSummaries.length === 0 ? (
             <p className="px-3 py-2 text-xs text-slate-500">No subjects added yet.</p>
           ) : (
@@ -304,10 +332,10 @@ export default function App() {
                     setSubjectFilter(isSelected ? 'all' : item.subject);
                     setIsMobileSidebarOpen(false);
                   }}
-                  className={`w-full px-3 py-2 rounded-lg text-sm flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  className={`w-full px-3 py-2 rounded-lg text-sm flex items-center justify-between gap-2 btn-smooth cursor-pointer ${
                     isSelected
-                      ? 'bg-blue-600/15 text-blue-300 font-medium'
-                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                      ? 'bg-blue-600/15 text-blue-200 font-medium border border-blue-500/25'
+                      : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 border border-transparent'
                   }`}
                 >
                   <span className="truncate text-left">{item.subject}</span>
@@ -322,9 +350,10 @@ export default function App() {
       </div>
 
       {/* Developer Attribution in Sidebar Footer */}
-      <div className="p-4 border-t border-slate-800/80 text-xs text-slate-500 space-y-1">
-        <p className="font-medium text-slate-300">Nagaraj Wagdargi</p>
-        <p>REVA University</p>
+      <div className="p-4 border-t border-slate-800/80 bg-[#0B0F17]/50 text-xs text-slate-500 space-y-0.5">
+        <p className="text-[11px] uppercase tracking-wider text-slate-500">Developer</p>
+        <p className="font-medium text-slate-200">Nagaraj Wagdargi</p>
+        <p className="text-slate-400">REVA University</p>
       </div>
     </div>
   );
@@ -345,7 +374,7 @@ export default function App() {
           aria-label="Mobile navigation"
         >
           <div
-            className="fixed inset-0 bg-black/65"
+            className="fixed inset-0 bg-black/65 animate-backdrop-fade"
             onClick={() => setIsMobileSidebarOpen(false)}
           />
           <aside className="relative w-72 max-w-[85vw] bg-[#0D121C] border-r border-slate-800 h-full z-10">
@@ -355,15 +384,15 @@ export default function App() {
       )}
 
       {/* Main Column */}
-      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(37,99,235,0.09),_transparent_55%)]">
         {/* Top Bar Contract: Breadcrumb/Context on Left + 1 Primary Action on Right */}
-        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#0B0F17]/95 backdrop-blur-sm flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#0B0F17]/90 backdrop-blur-md flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setIsMobileSidebarOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-1 text-slate-300 hover:text-white hover:bg-slate-800/70 rounded-lg transition-colors cursor-pointer"
+              className="lg:hidden p-2 -ml-1 text-slate-300 hover:text-white hover:bg-slate-800/70 rounded-lg btn-icon-smooth cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -388,9 +417,12 @@ export default function App() {
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            className="group px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg inline-flex items-center gap-2 btn-smooth btn-primary-glow whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
-            <Plus className="w-4 h-4" aria-hidden="true" />
+            <Plus
+              className="w-4 h-4 transition-transform duration-200 group-hover:rotate-90"
+              aria-hidden="true"
+            />
             <span>Add Task</span>
           </button>
         </header>
@@ -398,14 +430,43 @@ export default function App() {
         {/* Main Workspace Content */}
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
           {/* Page Intro */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-medium text-blue-300 mb-2.5">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Academic Dashboard</span>
+              </div>
               <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-50 text-balance">
                 Academic Study Planner
               </h1>
               <p className="mt-1 text-sm sm:text-base text-slate-400">
                 Organize coursework, track upcoming deadlines, and monitor study progress.
               </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] border border-slate-800/90 text-slate-300 font-mono">
+                <Calendar className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                <span>{todayFormatted}</span>
+              </span>
+              {stats.overdueCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter('overdue');
+                    setSubjectFilter('all');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 font-medium btn-smooth cursor-pointer"
+                >
+                  <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{stats.overdueCount} overdue</span>
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-medium">
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>No overdue tasks</span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -416,6 +477,11 @@ export default function App() {
             pendingCount={stats.pendingCount}
             overdueCount={stats.overdueCount}
             highPriorityPendingCount={stats.highPriorityPendingCount}
+            activeStatus={subjectFilter === 'all' ? statusFilter : undefined}
+            onSelectStatus={(status) => {
+              setStatusFilter(status);
+              setSubjectFilter('all');
+            }}
           />
 
           {/* Search & Filter Controls */}
@@ -466,7 +532,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleOpenCreateModal}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg inline-flex items-center gap-2 btn-smooth btn-primary-glow whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" aria-hidden="true" />
                     <span>Create First Task</span>
@@ -474,7 +540,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleLoadSampleTasks}
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium rounded-lg inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium rounded-lg inline-flex items-center gap-2 btn-smooth whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" aria-hidden="true" />
                     <span>Load Sample Tasks</span>
@@ -495,7 +561,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 text-sm font-medium rounded-lg btn-smooth whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Reset Filters
                 </button>
@@ -516,11 +582,38 @@ export default function App() {
           </section>
         </main>
 
-        {/* Quiet Footer */}
-        <footer className="border-t border-slate-800/70 px-4 sm:px-6 lg:px-8 py-5 text-xs text-slate-500">
-          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <p>StudyFlow · Developed by Nagaraj Wagdargi · REVA University</p>
-            <p>Tasks are saved locally in your browser via localStorage.</p>
+        {/* Professional Developer Footer */}
+        <footer className="mt-8 border-t border-slate-800/80 bg-[#0D121C]/85 backdrop-blur-sm px-4 sm:px-6 lg:px-8 py-6">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600/20 to-cyan-500/20 border border-blue-500/25 flex items-center justify-center shrink-0">
+                <GraduationCap className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-display text-sm font-semibold text-slate-100">
+                  StudyFlow{' '}
+                  <span className="font-sans font-normal text-slate-400">
+                    — Academic Study Planner
+                  </span>
+                </p>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Developed by{' '}
+                  <span className="font-medium text-slate-200">Nagaraj Wagdargi</span>
+                  <span className="mx-1.5 text-slate-600" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>REVA University</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800/80 text-slate-400">
+                <HardDrive className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
+                <span>Saved locally in browser</span>
+              </span>
+              <span className="text-slate-500">© {new Date().getFullYear()} StudyFlow</span>
+            </div>
           </div>
         </footer>
       </div>
